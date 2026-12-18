@@ -1,0 +1,1119 @@
+/* =====================================================
+   MUTIS EXPLORE - STYLE
+   Ubah warna, ukuran, dan tata letak di file ini.
+   ===================================================== */
+
+/* =====================================================
+   1. PENGATURAN DASAR WEBSITE
+   Warna, font, ukuran dan tampilan dasar
+===================================================== */
+
+:root {
+  --green-dark: #173d2b;
+  --green: #39734b;
+  --green-soft: #e9f1e7;
+  --lime: #b8d89c;
+  --cream: #f7f7f0;
+  --text: #203329;
+  --muted: #718076;
+  --border: #e1e8df;
+  --white: #ffffff;
+  --shadow: 0 12px 32px rgba(28, 58, 39, .08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #f5f7f3;
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* =====================================================
+02. SIDEBAR / MENU SAMPING
+   Logo, menu navigasi dan informasi samping
+===================================================== */
+
+.sidebar {
+  width: 255px;
+  background: var(--green-dark);
+  color: white;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 27px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: white;
+  text-decoration: none;
+  padding: 0 10px 32px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: rgba(184, 216, 156, .17);
+  color: var(--lime);
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.brand strong {
+  display: block;
+  letter-spacing: 2px;
+  font-size: 17px;
+}
+
+.brand small {
+  display: block;
+  color: var(--lime);
+  letter-spacing: 4px;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.side-label,
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.side-label {
+  color: #9db4a1;
+  padding: 0 12px 12px;
+}
+
+.nav-menu {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-link {
+  border: 0;
+  background: transparent;
+  color: #d2dfd3;
+  border-radius: 10px;
+  padding: 12px 13px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-link span {
+  width: 20px;
+  text-align: center;
+  font-size: 19px;
+  color: #a9c49e;
+  flex-shrink: 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #2c5940;
+  color: white;
+}
+
+.nav-link.active {
+  box-shadow: inset 3px 0 var(--lime);
+}
+
+.sidebar-note {
+  margin: auto 4px 20px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 14px;
+  padding: 15px;
+  background: rgba(255, 255, 255, .05);
+}
+
+.note-icon {
+  font-size: 22px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sidebar-note strong {
+  font-size: 12px;
+}
+
+.sidebar-note p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #b9cbbd;
+  margin-bottom: 0;
+}
+
+.side-footer {
+  color: #8da594;
+  font-size: 10px;
+  line-height: 1.7;
+  padding: 0 10px;
+}
+
+
+/* =====================================================
+03. HEADER / TOPBAR
+   Bagian atas halaman website
+===================================================== */
+
+.main-content {
+  margin-left: 255px;
+  padding: 0 42px 25px;
+  max-width: 1600px;
+  min-width: 0;
+}
+
+.topbar {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 27px;
+}
+
+.topbar .eyebrow {
+  margin: 0 0 7px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.top-pill {
+  border: 1px solid var(--border);
+  color: var(--green);
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.mobile-menu {
+  display: none;
+  border: 0;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+
+
+/* =====================================================
+04. SISTEM HALAMAN DAN ANIMASI NAVIGASI
+   Mengatur perpindahan halaman
+===================================================== */
+
+.page {
+  display: none;
+  animation: appear .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-intro {
+  margin: 8px 0 24px;
+}
+
+.page-intro h2 {
+  font-size: 28px;
+}
+
+.page-intro p {
+  max-width: 720px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+05. BERANDA / HOME
+   Hero, tombol, kartu informasi dan pemberitahuan
+===================================================== */
+
+.hero.beranda-foto {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 44, 29, 0.88),
+      rgba(22, 61, 42, 0.48),
+      rgba(22, 61, 42, 0.12)
+    ),
+    url("../images/taman.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero.beranda-foto::before,
+.hero.beranda-foto::after {
+  display: none;
+  content: none;
+}
+
+.hero {
+  min-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  padding: 52px;
+  color: white;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 44, 29, 0.95),
+      rgba(22, 61, 42, 0.72) 53%,
+      rgba(22, 61, 42, 0.15)
+    ),
+    linear-gradient(
+      145deg,
+      #75966d,
+      #284b35 55%,
+      #b1bd83
+    );
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 520px;
+  height: 270px;
+  right: -20px;
+  bottom: -60px;
+  background: #203f2d;
+  clip-path: polygon(0 100%, 43% 4%, 58% 39%, 75% 0, 100% 100%);
+  opacity: .75;
+}
+
+.hero::after {
+  width: 520px;
+  height: 210px;
+  right: 0;
+  bottom: -75px;
+  background: #78936b;
+  clip-path: polygon(0 100%, 37% 20%, 58% 58%, 76% 15%, 100% 100%);
+  opacity: .7;
+}
+
+.hero-content {
+  max-width: 540px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h2 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.07;
+  margin: 18px 0 13px;
+  letter-spacing: -1.5px;
+}
+
+.hero h2 em {
+  color: var(--lime);
+  font-style: normal;
+}
+
+.hero p {
+  max-width: 440px;
+  color: #e1e9df;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.hero-mark {
+  position: absolute;
+  z-index: 2;
+  right: 45px;
+  top: 42px;
+  color: rgba(255, 255, 255, .45);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-align: right;
+}
+
+.hero-mark small {
+  font-size: 9px;
+  letter-spacing: 7px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-light {
+  background: var(--lime);
+  color: var(--green-dark);
+}
+
+.btn-light span {
+  margin-left: 12px;
+}
+
+.btn-primary {
+  background: var(--green-dark);
+  color: white;
+  margin-top: 10px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 34px 0 17px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+  margin: 6px 0 0;
+  letter-spacing: -.6px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.feature-card,
+.content-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.feature-card {
+  cursor: pointer;
+  transition: .2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #aac6a8;
+}
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+
+.feature-card h3,
+.content-card h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.feature-card p,
+.content-card p,
+.content-card li {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.card-arrow {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.notice {
+  margin-top: 20px;
+  padding: 14px 17px;
+  background: #fff9e9;
+  border: 1px solid #efe3bd;
+  color: #75633a;
+  border-radius: 11px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+06. PROFIL GUNUNG MUTIS
+   Foto gunung, informasi dan prinsip berkunjung
+===================================================== */
+
+.profile-layout,
+.two-column {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+
+.mountain-art {
+  min-height: 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  background: linear-gradient(#d9e8dc, #9dbb9e);
+}
+
+.mountain-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sun {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #f5d99a;
+  top: 45px;
+  right: 80px;
+}
+
+.mountain-back {
+  position: absolute;
+  inset: 80px -20px 30px;
+  background: #6e9274;
+  clip-path: polygon(0 100%, 27% 20%, 42% 54%, 62% 0, 100% 100%);
+}
+
+.mountain-front {
+  position: absolute;
+  inset: 130px -20px 0;
+  background: #355f43;
+  clip-path: polygon(0 100%, 32% 12%, 51% 58%, 72% 0, 100% 100%);
+}
+
+.forest {
+  position: absolute;
+  inset: auto 0 0;
+  height: 90px;
+  background: #1d432e;
+  clip-path: polygon(0 60%, 5% 10%, 10% 60%, 15% 0%, 20% 60%, 25% 15%, 30% 60%, 35% 5%, 40% 60%, 45% 10%, 50% 60%, 55% 0%, 60% 60%, 65% 15%, 70% 60%, 75% 0%, 80% 60%, 85% 10%, 90% 60%, 95% 0%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 15px;
+  left: 18px;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  z-index: 2;
+  background: rgba(0, 0, 0, .35);
+  padding: 8px 10px;
+  border-radius: 5px;
+}
+
+.content-card {
+  padding: 23px;
+}
+
+.content-card h4 {
+  margin: 22px 0 10px;
+  font-size: 12px;
+}
+
+.content-card ul {
+  padding-left: 18px;
+}
+
+
+/* =====================================================
+07. JALUR PENDAKIAN
+   Pilihan jalur, statistik dan daftar pos
+===================================================== */
+
+.route-selector,
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+select {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 8px;
+  min-width: 170px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 17px;
+}
+
+.stat-card {
+  background: var(--green-dark);
+  color: white;
+  padding: 18px;
+  border-radius: 13px;
+}
+
+.stat-card span {
+  display: block;
+  color: #b8d89c;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.stat-card strong {
+  font-size: 21px;
+}
+
+.stop-list {
+  padding-left: 20px;
+}
+
+.stop-list li {
+  padding: 5px 0;
+}
+
+.safety-list {
+  padding-left: 18px;
+}
+
+
+/* =====================================================
+08. PETA DAN NAVIGASI INTERAKTIF
+   Peta SVG, titik lokasi dan informasi pos
+===================================================== */
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.6fr .8fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.map-panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+#routeMap {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-point {
+  cursor: pointer;
+}
+
+.map-point circle {
+  stroke: white;
+  stroke-width: 4;
+  fill: #2e7046;
+}
+
+.map-point text {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #23432e;
+}
+
+.map-point.selected circle {
+  fill: #d48c35;
+}
+
+.point-info {
+  min-height: 210px;
+}
+
+.point-info h3 {
+  margin-top: 14px;
+}
+
+.point-meta {
+  padding: 10px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border-radius: 8px;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.map-legend {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 20px;
+  border-top: 3px dashed var(--green);
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+
+/* =====================================================
+09. GRAFIK PROFIL ELEVASI
+   Ketinggian dan grafik perjalanan
+===================================================== */
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.chart-header h3 {
+  margin: 0 0 5px;
+}
+
+.chart-header p {
+  margin: 0;
+}
+
+.chart-wrap {
+  margin-top: 20px;
+}
+
+#elevationChart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-foot {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+
+/* =====================================================
+10. PERSIAPAN PENDAKIAN
+   Checklist perlengkapan dan kebutuhan pendaki
+===================================================== */
+
+.prep-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eef1ec;
+}
+
+.check-item input {
+  accent-color: var(--green);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+
+/* =====================================================
+11. GALERI FOTO GUNUNG MUTIS
+   Foto padang, jalur, hutan dan gunung
+===================================================== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.gallery-tile {
+  position: relative;
+  height: 250px;
+  min-height: 190px;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(145deg, #9ebc91, #315b3d);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+}
+
+.gallery-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-tile:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 45%,
+    rgba(0, 0, 0, .75)
+  );
+  pointer-events: none;
+}
+
+.gallery-tile span,
+.gallery-tile strong {
+  position: relative;
+  z-index: 1;
+  margin: 18px;
+}
+
+.gallery-tile span {
+  font-size: 11px;
+}
+
+.gallery-tile strong {
+  font-size: 17px;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.small-muted {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+12. ASISTEN DIGITAL
+   Tampilan percakapan dan perintah teks
+===================================================== */
+
+.assistant-card {
+  max-width: 760px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.assistant-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+.assistant-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.assistant-head strong,
+.assistant-head small {
+  display: block;
+}
+
+.assistant-head strong {
+  font-size: 13px;
+}
+
+.assistant-head small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.chat-area {
+  min-height: 180px;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble.bot {
+  background: var(--green-soft);
+  align-self: flex-start;
+}
+
+.chat-bubble.user {
+  background: var(--green-dark);
+  color: white;
+  align-self: flex-end;
+}
+
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.quick-prompts button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-form input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  outline-color: var(--green);
+  font-size: 12px;
+}
+
+.chat-form .btn {
+  margin: 0;
+}
+
+
+/* =====================================================
+13. FOOTER WEBSITE
+   Bagian paling bawah halaman
+===================================================== */
+
+.main-footer {
+  color: #9aa69b;
+  font-size: 10px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  padding: 20px 0 5px;
+}
+
+
+/* =====================================================
+14. RESPONSIVE LAPTOP DAN TABLET
+   Mengatur tampilan layar sedang
+===================================================== */
+
+@media (max-width: 1100px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 16px 20px;
+  }
+
+  .brand {
+    padding: 0 0 14px;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar-note,
+  .side-footer {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 0 25px 25px;
+  }
+
+  .feature-grid,
+  .profile-layout,
+  .two-column,
+  .map-layout,
+  .prep-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* =====================================================
+15. RESPONSIVE HANDPHONE
+   Mengatur tampilan layar kecil
+===================================================== */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 330px;
+    padding: 28px;
+  }
+
+  .hero-mark {
+    display: none;
+  }
+
+  .feature-grid,
+  .profile-layout,
+  .two-column,
+  .map-layout,
+  .stats-grid,
+  .prep-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .chart-header,
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 300px;
+    padding: 22px;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+}
